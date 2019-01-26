@@ -1,16 +1,13 @@
 # Learning Docker 
-- [Play with Docker](play-with-docker)
-- [Docker Mastery:](docker-mastery) 
-      The Complete Toolset From a Docker Captain
-- [Docker Swarm Mastery:](docker-swarm-mastery) 
-      DevOps Style Cluster Orchestration
 
+## 01. [Play with Docker](play-with-docker)
+  Getting Started Walk-through for IT Pros and System Administrators
+  - https://training.play-with-docker.com/#ops
+  
+## 02. [Docker Mastery](docker-mastery)
+  The Complete Toolset From a Docker Captain
+  - https://www.udemy.com/docker-mastery
 
-----
-## Source
-- [Play with Docker:](https://training.play-with-docker.com/#ops)
-    Getting Started Walk-through for IT Pros and System Administrators
-- [Docker Mastery:](https://www.udemy.com/docker-mastery) 
-    The Complete Toolset From a Docker Captain
-- [Docker Swarm Mastery:](https://www.udemy.com/docker-swarm-mastery) 
-    DevOps Style Cluster Orchestration
+## 03. [Docker Swarm Mastery](docker-swarm-mastery) 
+  DevOps Style Cluster Orchestration
+  - https://www.udemy.com/docker-swarm-mastery
