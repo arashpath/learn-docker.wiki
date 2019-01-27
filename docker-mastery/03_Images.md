@@ -18,9 +18,14 @@ Not Complete OS. No kernel, kernel modules (e.g. drivers)
   docker images
   docker history nginx:latest         # Changes in the image
   docker inspect nginx                # JSON metadata about image
-  docker tag                          # used to tag a image
+  ```
+- Images tagging
+  ```bash
+  docker image tag                    # used to tag a image
   docker tag nginx:latest fssai/nginx # tagging a created image
   docker image push fssai/nginx       # uploading image to docker hub
   docker login                        # must login before uploading
   docker logout                       # must logout as login will be stored permanently
   ```
+- Image building 
+  - 

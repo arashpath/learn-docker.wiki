@@ -1,3 +1,3 @@
 # References 
-- Udemy [Docker Mastery:](https://www.udemy.com/docker-mastery) 
-    The Complete Toolset From a Docker Captain
+- Docker Master: https://www.bretfisher.com/docker
+- Git Repository: https://github.com/BretFisher/udemy-docker-mastery

@@ -4,10 +4,13 @@
   Getting Started Walk-through for IT Pros and System Administrators
   - https://training.play-with-docker.com/#ops
   
-## 02. [Docker Mastery](docker-mastery)
+## 02. [Getting Started](get-started)
+  - https://docs.docker.com/get-started
+  
+## 03. [Docker Mastery](docker-mastery)
   The Complete Toolset From a Docker Captain
   - https://www.udemy.com/docker-mastery
 
-## 03. [Docker Swarm Mastery](docker-swarm-mastery) 
+## 04. [Docker Swarm Mastery](docker-swarm-mastery) 
   DevOps Style Cluster Orchestration
   - https://www.udemy.com/docker-swarm-mastery
