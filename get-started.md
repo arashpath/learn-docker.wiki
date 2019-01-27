@@ -105,7 +105,7 @@ docker container ls -aq
 ### 3: Services
 - Docker Compose
   >A `docker-compose.yml` file is a YAML file that defines how Docker containers should behave   in production.
-  ```docker
+  ```yml
   version: "3"
   services:
     web:
@@ -125,7 +125,7 @@ docker container ls -aq
   networks:                       # publish to web port 80 at an ephemeral port.)    
     webnet:         # default settings (which is a load-balanced overlay network)
   ```
-- Docker Swarm: running service in scale mode
+- running service stack in scale mode
   ```bash
   docker swarm init                  # initialize a swarm
                  # deploy our getstartedlab service stack
@@ -146,4 +146,78 @@ docker container ls -aq
   docker container ls -q                                      # List container IDs
   docker stack rm <appname>                             # Tear down an application
   docker swarm leave --force      # Take down a single node swarm from the manager
+  ```
+
+### 4: Swarms
+- Create VMs
+  ```bash
+  docker-machine create -d virtualbox myvm1  
+  docker-machine create -d virtualbox myvm2  
+  docker-machine ls
+  ```
+- create swarm
+  > The swarm management port : __2377__  for docker swarm init and docker swarm join 
+  > Docker daemon port : __2376__
+  ```bash
+  docker-machine ssh myvm1 "docker swarm  init  --advertise-addr=<myvm1 ip>"
+  docker-machine ssh myvm2 "docker swarm join -\ 
+    -token <token> \
+    <ip>:2377"
+  docker-machine ssh myvm1 "docker node ls"
+  docker swarm leave  # from each node for leaving swarm
+  ```
+- connect to master using Docker Machine shell env
+  ```bash
+  eval $(docker-machine env myvm1)
+  docker-machine ls
+  ```
+- deploy applications in swarm 
+  ```bash
+  docker stack deploy -c docker-compose.yml getstartedlab
+  # image is stored on a private registry instead of Docker Hub
+  docker login registry.example.com 
+  docker stack deploy --with-registry-auth -c docker-compose.yml getstartedlab
+  docker stack ls
+  docker stack ps getstartedlab 
+  ```
+  > when verified using `curl -S <myvm1 or myvm2 ip>:<published port>`. There are five possible container IDs all cycling by randomly, demonstrating the load-balancing. 
+  > The reason both IP addresses work is that nodes in a swarm participate in an ingress routing mesh. This ensures that a service deployed at a certain port within your swarm always has that port reserved to itself, no matter what node is actually running the container. 
+  > i.e. all url will be working until at least one container is running in any of the node 
+  
+  > For using __ingress network__ in the swarm following ports must be open between the swarm nodes before you enable swarm mode:
+    >  - Port 7946 TCP/UDP for container network discovery.
+    >  - Port 4789 UDP for the container ingress network.
+
+- Tear down
+  ```bash
+  docker stack rm getstartedlab
+  docker-machine ssh myvm2 "docker swarm leave" # On Worker
+  docker-machine ssh myvm1 "docker swarm leave --force" # On Master
+  eval $(docker-machine env -u) #Unset docker machine shell variable
+  ```
+
+- Cheats
+  ```bash
+  docker-machine create --driver virtualbox myvm1 # Create a VM (Mac, Win7, Linux)
+  docker-machine create -d hyperv --hyperv-virtual-switch "myswitch" myvm1 # Win10
+  docker-machine env myvm1                # View basic information about your node
+  docker-machine ssh myvm1 "docker node ls"         # List the nodes in your swarm
+  docker-machine ssh myvm1 "docker node inspect <node ID>"        # Inspect a node
+  docker-machine ssh myvm1 "docker swarm join-token -q worker"   # View join token
+  docker-machine ssh myvm1   # Open an SSH session with the VM; type "exit" to end
+  docker node ls                # View nodes in swarm (while logged on to manager)
+  docker-machine ssh myvm2 "docker swarm leave"  # Make the worker leave the swarm
+  docker-machine ssh myvm1 "docker swarm leave -f" # Make master leave, kill swarm
+  docker-machine ls # list VMs, asterisk shows which VM this shell is talking to
+  docker-machine start myvm1            # Start a VM that is currently not running
+  docker-machine env myvm1      # show environment variables and command for myvm1
+  eval $(docker-machine env myvm1)         # Mac command to connect shell to myvm1
+
+  & "C:\Program Files\Docker\Docker\Resources\bin\docker-machine.exe" env myvm1 |   Invoke-Expression   # Windows command to connect shell to myvm1
+  docker stack deploy -c <file> <app>  # Deploy an app; command shell must be set to talk to manager (myvm1), uses local Compose file
+  docker-machine scp docker-compose.yml myvm1:~ # Copy file to node's home dir (only required if you use ssh to connect to manager and deploy the app)
+  docker-machine ssh myvm1 "docker stack deploy -c <file> <app>"   # Deploy an app using ssh (you must have first copied the Compose file to myvm1)
+  eval $(docker-machine env -u)     # Disconnect shell from VMs, use native docker
+  docker-machine stop $(docker-machine ls -q)               # Stop all running VMs
+  docker-machine rm $(docker-machine ls -q) # Delete all VMs and their disk images
   ```
