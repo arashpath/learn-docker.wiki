@@ -5,6 +5,8 @@
   curl -fsSL https://get.docker.com -o get-docker.sh
   sh get-docker.sh            # Install Docker
   sudo usermod -aG docker pr  # Add user to docker group
+  sudo systemctl enable docker
+  sudo systemctl start docker
   docker version              # Logout - Login and test docker
   ```
 - [Install Docker-Compose](https://github.com/docker/compose/releases)

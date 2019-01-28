@@ -138,14 +138,14 @@ docker container ls -aq
 
 - Docker stack cheat sheet
   ```bash
-  docker stack ls                                            # List stacks or apps
-  docker stack deploy -c <composefile> <appname>  # Run the specified Compose file
-  docker service ls                 # List running services associated with an app
-  docker service ps <service>                  # List tasks associated with an app
-  docker inspect <task or container>                   # Inspect task or container
-  docker container ls -q                                      # List container IDs
-  docker stack rm <appname>                             # Tear down an application
-  docker swarm leave --force      # Take down a single node swarm from the manager
+  docker stack ls                                          # List stacks or apps
+  docker stack deploy -c <file.yml> <appname>   # Run the specified Compose file
+  docker service ls               # List running services associated with an app
+  docker service ps <service>                # List tasks associated with an app
+  docker inspect <task or container>                 # Inspect task or container
+  docker container ls -q                                    # List container IDs
+  docker stack rm <appname>                           # Tear down an application
+  docker swarm leave --force    # Take down a single node swarm from the manager
   ```
 
 ### 4: Swarms
@@ -156,7 +156,8 @@ docker container ls -aq
   docker-machine ls
   ```
 - create swarm
-  > The swarm management port : __2377__  for docker swarm init and docker swarm join 
+  > The swarm management port : __2377__  for docker swarm init 
+  and docker swarm join 
   > Docker daemon port : __2376__
   ```bash
   docker-machine ssh myvm1 "docker swarm  init  --advertise-addr=<myvm1 ip>"
@@ -180,11 +181,20 @@ docker container ls -aq
   docker stack ls
   docker stack ps getstartedlab 
   ```
-  > when verified using `curl -S <myvm1 or myvm2 ip>:<published port>`. There are five possible container IDs all cycling by randomly, demonstrating the load-balancing. 
-  > The reason both IP addresses work is that nodes in a swarm participate in an ingress routing mesh. This ensures that a service deployed at a certain port within your swarm always has that port reserved to itself, no matter what node is actually running the container. 
-  > i.e. all url will be working until at least one container is running in any of the node 
+  > when verified using `curl -S <myvm1 or myvm2 ip>:<published port>`. 
+  There are five possible container IDs all cycling by randomly, 
+  demonstrating the load-balancing. 
+
+  > The reason both IP addresses work is that nodes in a swarm participate in an
+   ingress routing mesh. This ensures that a service deployed at a certain port 
+   within your swarm always has that port reserved to itself, no matter what 
+   node is actually running the container. 
+   
+  > i.e. all url will be working until at least one container is running in any 
+  of the node 
   
-  > For using __ingress network__ in the swarm following ports must be open between the swarm nodes before you enable swarm mode:
+  > For using __ingress network__ in the swarm following ports must be open 
+  between the swarm nodes before you enable swarm mode:
     >  - Port 7946 TCP/UDP for container network discovery.
     >  - Port 4789 UDP for the container ingress network.
 
