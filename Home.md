@@ -1,5 +1,8 @@
 # Learning Docker 
 
+## 00. [Install Docker](InstallDocker)
+   Installing Docker and Required Tools
+
 ## 01. [Play with Docker](play-with-docker)
   Getting Started Walk-through for IT Pros and System Administrators
   - https://training.play-with-docker.com/#ops
